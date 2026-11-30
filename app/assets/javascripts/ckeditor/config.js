@@ -17,4 +17,7 @@ CKEDITOR.editorConfig = function(config) {
     {name: 'insert', items: ['Image', 'Table', '-', 'HorizontalRule', '-', 'SpecialChar']},
   ];
   config.toolbar = 'Basic';
+
+  // allow self-hosted videos, which can only be added via 'Source' mode
+  config.extraAllowedContent = 'video[controls,preload,poster,width,height,src]; source[src,type]';
 };
