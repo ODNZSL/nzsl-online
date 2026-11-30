@@ -5,6 +5,7 @@
 //= require jquery
 //= require jquery_ujs
 //= require ckeditor-jquery
+//= require ckeditor_config
 //= require jquery-ui/dist/jquery-ui.js
 //= require modernizr
 //= require foundation
