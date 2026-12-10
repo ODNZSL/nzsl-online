@@ -117,12 +117,12 @@ RSpec.describe "Signbank: Sign features", type: :system do
     sign = Signbank::Sign.find("1301")
     visit sign_path(sign)
     click_on "Add to Vocab Sheet"
-    expect(page).to have_content "Sign added"
-    within ".vocab-sheet__item" do
+
+    within ".vocab-sidebar__item" do
       expect(page).to have_content(sign.gloss)
       find(".remove", match: :first).click
     end
 
-    expect(page).to have_content "Sign removed"
+    expect(page).to have_no_css ".vocab-sidebar__item"
   end
 end
