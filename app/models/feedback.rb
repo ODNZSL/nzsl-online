@@ -17,7 +17,5 @@ class Feedback < ApplicationRecord
     FeedbackMailer.email(self).deliver
     self.video = nil
     save
-  rescue StandardError
-    false
   end
 end
