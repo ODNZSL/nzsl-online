@@ -84,12 +84,6 @@ Rails.application.configure do
 
   # Use a different cache store in production.
   # config.cache_store = :mem_cache_store
-  if ENV["MEMCACHEDCLOUD_SERVERS"]
-    config.cache_store = :mem_cache_store,
-                         ENV["MEMCACHEDCLOUD_SERVERS"].split(","),
-                         { username: ENV.fetch("MEMCACHEDCLOUD_USERNAME", nil),
-                           password: ENV.fetch("MEMCACHEDCLOUD_PASSWORD", nil) }
-  end
 
   # Use a real queuing backend for Active Job (and separate queues per environment)
   # config.active_job.queue_adapter     = :resque

@@ -1,12 +1,15 @@
 module Signbank
   class SignOfTheDay
-    CACHE_KEY = "signbank-sign-of-the-day".freeze
-    EXPIRY = 24.hours
+    ##
+    # Picks a sign deterministically from the date, so every process agrees on
+    # the same sign without needing a shared cache. The date is hashed so that
+    # consecutive days don't walk through signs in id order.
+    def self.find(date = Date.current)
+      ids = Sign.safe_for_work.order(:id).pluck(:id)
+      return if ids.empty?
 
-    def self.find
-      Rails.cache.fetch(CACHE_KEY, expires_in: EXPIRY) do
-        Sign.random
-      end
+      offset = Digest::SHA256.hexdigest(date.iso8601).to_i(16) % ids.size
+      Sign.find(ids[offset])
     end
   end
 end
