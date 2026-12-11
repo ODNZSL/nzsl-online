@@ -2,7 +2,6 @@ module Signbank
   class SignOfTheDay
     CACHE_KEY = "signbank-sign-of-the-day".freeze
 
-    ##
     # Picks a sign deterministically from the date, so every process agrees on
     # the same sign without needing a shared cache. The date is hashed so that
     # consecutive days don't walk through signs in id order.
