@@ -8,10 +8,15 @@ RSpec.describe Signbank::SignOfTheDay, type: :model do
       expect(Signbank::Sign.safe_for_work.pluck(:id)).to include(sign.id)
     end
 
-    it "returns the same sign for the same date" do
+    it "returns the same sign for the same date without a shared cache" do
       date = Date.new(2026, 12, 11)
 
-      expect(described_class.find(date)).to eq described_class.find(date)
+      Rails.cache.clear
+      first = described_class.find(date)
+      Rails.cache.clear
+      second = described_class.find(date)
+
+      expect(first).to eq second
     end
 
     it "returns different signs across different dates" do
