@@ -34,7 +34,8 @@ class FeedbackController < ApplicationController
     else
       flash.now[:feedback_error] = t("feedback.failure")
     end
-  rescue StandardError
+  rescue StandardError => e
+    Sentry.capture_exception(e)
     flash.now[:feedback_error] = t("feedback.failure")
   end
 

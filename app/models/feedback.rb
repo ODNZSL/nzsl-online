@@ -15,8 +15,6 @@ class Feedback < ApplicationRecord
     FeedbackMailer.email(self).deliver
     video.purge
     save
-  rescue StandardError
-    false
   end
 
   private
